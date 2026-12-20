@@ -1,0 +1,5 @@
+id = "identity_guard"
+name = "Identity Guard"
+description = "Detects changed safety numbers and lets the superuser trust them."
+version = "0.1.0"
+author = "Pothead-Dev"

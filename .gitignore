@@ -80,6 +80,10 @@ plugins/archiver/enabled_chats.json
 # ignore chat specific sys instructions in gemini plugin
 plugins/gemini/sys_instructions.txt
 
+# ignore runtime state of identity_guard plugin
+plugins/identity_guard/status.json
+plugins/identity_guard/names.json
+
 # ignores for filesender plugin
 plugins/filesender/outbox
 .env.dedicated

@@ -38,6 +38,7 @@ enabled_plugins = [
     "filesender",
     "ai_autoresponder",
     "archiver",
+    "identity_guard",
 ] #, "echo"]
 
 ignore_messages_older_than = 30 # seconds

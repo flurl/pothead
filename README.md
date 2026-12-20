@@ -151,6 +151,7 @@ Pothead comes with several built-in plugins. Each plugin has its own documentati
 - [**Echo**](plugins/echo/README.md): A simple utility plugin that echoes messages back.
 - [**FileSender**](plugins/filesender/README.md): Schedules the sending of text file contents. Also provides a file-based outbox: drop `.md` files into a chat's outbox directory and they are sent automatically (use the `outboxdir` command to get the path for the current chat).
 - [**Gemini**](plugins/gemini/README.md): Integrates with Google's Gemini AI for chat, image analysis, and RAG. Behavior depends on the [deployment mode](#deployment-modes): in shared mode it requires a trigger word; in dedicated mode it responds to any message addressed to the bot or where it is @mentioned.
+- [**Identity Guard**](plugins/identity_guard/README.md): Detects contacts whose safety number changed (e.g. new phone), notifies the superuser and lets them accept the new key with the `trust` command.
 - [**Welcome**](plugins/welcome/README.md): Sends welcome messages to new group members.
 
 To enable a plugin, add its name to the `enabled_plugins` list in `pothead.toml`.

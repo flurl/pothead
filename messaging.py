@@ -7,6 +7,7 @@ and manage the `signal-cli` process reference. It encapsulates the JSON-RPC
 protocol details required to interact with `signal-cli`.
 """
 
+import asyncio
 import json
 import logging
 import re
@@ -249,3 +250,40 @@ async def get_group_info(group_id: str, callback: Callable[[dict[str, Any]], Awa
         await proc.stdin.drain()
     except Exception as e:
         logger.error(f"Failed to send message: {e}")
+
+
+async def call_signal_rpc(method: str, params: dict[str, Any], timeout: float = 30.0) -> Any:
+    """
+    Calls a signal-cli JSON-RPC method and returns its result.
+
+    Raises RuntimeError if signal-cli isn't running or answers with an error,
+    and TimeoutError if it doesn't answer in time.
+    """
+    proc: Process | None = signal_process
+    if not proc or proc.stdin is None:
+        raise RuntimeError("Signal process not initialized.")
+
+    future: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
+
+    async def callback(data: dict[str, Any]) -> None:
+        if not future.done():
+            future.set_result(data)
+
+    request_id = str(uuid.uuid4())
+    PENDING_REPLIES[request_id] = callback
+    rpc_request: dict[str, Any] = {
+        "jsonrpc": "2.0",
+        "method": method,
+        "params": params,
+        "id": request_id
+    }
+    try:
+        proc.stdin.write(json.dumps(rpc_request).encode('utf-8') + b"\n")
+        await proc.stdin.drain()
+        response: dict[str, Any] = await asyncio.wait_for(future, timeout)
+    finally:
+        PENDING_REPLIES.pop(request_id, None)
+
+    if "error" in response:
+        raise RuntimeError(response["error"].get("message", "unknown signal-cli error"))
+    return response.get("result")
