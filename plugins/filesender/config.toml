@@ -2,17 +2,18 @@
 # Configuration for the File Sender plugin
 # You can define multiple files to be sent by adding more [[filesender]] sections.
 max_length = 1000
+outbox_message_delay = 5  # seconds to wait between sending multiple outbox messages
 
-[[filesender]]
+#[[filesender]]
 #destination = "+00000000000"
 #group_id = "GROUP_ID"
 #time_of_day = "12:00"
-interval = 1
-file_path = "example_file.txt"
+#interval = 1
+#file_path = "example_file.txt"
 
-[[filesender]]
+#[[filesender]]
 #destination = "+00000000000"
 #group_id = "GROUP_ID"
-time_of_day = "10:50"
+#time_of_day = "10:50"
 #interval = 1
-file_path = "example_file2.txt"
+#file_path = "example_file2.txt"

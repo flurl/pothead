@@ -1,0 +1,22 @@
+[Unit]
+Description=pothead service
+After=network-online.target
+Wants=network-online.target
+# If /home is on a separate partition, this avoids ordering issues:
+RequiresMountsFor=/home
+
+[Service]
+Type=simple
+User=senior
+Group=senior
+WorkingDirectory=/home/senior/senior-connect-box/pothead
+ExecStart=/home/senior/senior-connect-box/pothead/venv/bin/python /home/senior/senior-connect-box/pothead/pothead.py
+
+Restart=always
+RestartSec=10
+# Nice for logging / seeing crashes:
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
